@@ -61,7 +61,7 @@
     "nstarter-otel-trace": "0.1.2",
     "nstarter-rabbitmq": "0.10.0",
     "nstarter-redis": "0.4.0",
-    "nstarter-utils": "0.4.0",
+    "nstarter-utils": "0.4.1",
     "pug": "3.0.3",
     "reflect-metadata": "0.2.2",
     "socket.io": "4.8.1",
