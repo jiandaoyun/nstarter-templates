@@ -26,6 +26,8 @@ export class SentryTransport extends Transport {
             release: config.version,
             environment: config.env,
             serverName: config.hostname,
+            // Sentry 在这里仅作为日志错误上报通道，避免 v10 默认接管 OpenTelemetry 全局 TracerProvider。
+            skipOpenTelemetrySetup: true,
             integrations: (integrations) =>
                 // prevent from exit
                 // @see https://github.com/getsentry/sentry-javascript/issues/1661#issuecomment-430666925
