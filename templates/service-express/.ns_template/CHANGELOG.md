@@ -17,6 +17,7 @@
   - `nstarter-mongodb` -> 0.8.0
     - `mongoose` -> 9.13.2
   - `nstarter-redis` -> 0.5.0
+    - `connect-redis` 自 v9 起仅支持 `node-redis`，后续考虑基于 `ioredis` 封装会话 Store。
   - `nstarter-rabbitmq` -> 0.11.0
   - `nstarter-grpc` -> 0.7.0
   - `nstarter-otel-trace` -> 0.2.0
@@ -30,6 +31,8 @@
   - `cron` -> 4.4.2
   - `i18next` -> 27.2.11
   - `i18next-conv` -> 17.0.0
+  - `i18next-scanner` -> 4.8.0
+    - 使用 gettext 的历史项目迁移扫描器时，需核对生成的 `.pot` 是否保留全部 `msgid_plural` 条目。英文复数键从 `key` / `key_plural` 切换为 `key_one` / `key_other` 后，现有转换流程可能将两者输出为独立词条。[i18next 复数格式迁移说明](https://www.i18next.com/misc/older-migrations#v20xx-to-v2100)
 
 * 服务与工具调整
   - `server` 切换到原生 ESM，相对导入和再导出使用 `.js` 扩展名，目录入口显式引用 `index.js`
