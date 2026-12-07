@@ -2,6 +2,7 @@
 
 ## 未发布
 
+* 使用 Node.js 原生测试运行器验证 CommonJS 和 ESM 入口，c8 输出 LCOV 和 HTML 覆盖率报告。
 * 构建使用 TypeScript 7 与 nstarter-tsconfig 0.6 的 npm 和 ESM 预设。包入口分别声明 CommonJS、ESM 和类型产物。
 
 ## 0.3.0

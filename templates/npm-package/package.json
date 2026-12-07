@@ -10,12 +10,13 @@
   "main": "./dist/cjs/index.js",
   "types": "./dist/types/index.d.ts",
   "scripts": {
-    "build": "rimraf dist && tsc --build tsconfig.json tsconfig.esm.json && node -p \"JSON.stringify({type:'module'})\" > dist/esm/package.json",
-    "pretest": "npm run build",
-    "test": "nyc mocha --config .mocharc.yml",
+    "build": "rimraf dist && npm run compile",
+    "compile": "tsc --build tsconfig.json tsconfig.esm.json && node -p \"JSON.stringify({type:'module'})\" > dist/esm/package.json",
+    "pretest": "npm run compile",
+    "test": "c8 node --stack-trace-limit=100 --test --test-timeout=5000 \"test/**/*.test.ts\"",
     "eslint": "eslint ./src",
     "eslint:html": "npm run eslint -- --output-file ./lint/eslint.html --format html",
-    "clean": "rimraf dist && rimraf lint && rimraf coverage && rimraf .nyc_output"
+    "clean": "rimraf dist lint coverage"
   },
   "dependencies": {},
   "peerDependencies": {
@@ -23,20 +24,15 @@
   },
   "devDependencies": {
     "@stylistic/eslint-plugin": "6.0.1",
-    "@types/chai": "^5.2.3",
-    "@types/mocha": "^10.0.10",
     "@types/node": "^24.19.4",
     "@typescript/native": "npm:typescript@^7.0.2",
-    "chai": "^6.3.0",
+    "c8": "^8.0.1",
     "eslint": "^10.16.0",
     "eslint-config-nstarter": "^5.0.0",
     "globals": "17.15.0",
-    "mocha": "^11.8.0",
     "nstarter-core": "1.4.0",
     "nstarter-tsconfig": "0.6.0",
-    "nyc": "^17.1.0",
     "rimraf": "^6.1.4",
-    "ts-node": "^10.9.2",
     "typescript": "npm:@typescript/typescript6@6.0.2",
     "typescript-eslint": "8.74.0"
   },

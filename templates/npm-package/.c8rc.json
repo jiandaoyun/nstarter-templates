@@ -1,0 +1,5 @@
+{
+  "reporter": ["text", "lcov"],
+  "include": ["src/**/*.ts"],
+  "exclude-after-remap": true
+}

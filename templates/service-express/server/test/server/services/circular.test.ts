@@ -1,18 +1,21 @@
-import chai from 'chai';
-import { pingService, pongService } from '../../../src/services';
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { getSvc, registerSvc } from 'nstarter-core';
+import { PingService } from '../../../src/services/ping.service';
+import { PongService } from '../../../src/services/pong.service';
 
-const should = chai.should();
+test('services: resolve both sides of a circular dependency', async (t) => {
+    registerSvc(PingService);
+    registerSvc(PongService);
+    const ping = getSvc(PingService);
+    const pong = getSvc(PongService);
+    const pingCall = t.mock.method(ping, 'ping', async () => {});
+    const pongCall = t.mock.method(pong, 'pong', () => {});
 
-describe('Circular Call', () => {
-    it('PingPong', async () => {
-        try {
-            pingService.ping();
-            pingService.pong();
+    ping.pong();
+    pong.ping();
 
-            pongService.ping();
-            pongService.pong();
-        } catch (err) {
-            should.not.exist(err);
-        }
-    });
+    assert.equal(pongCall.mock.callCount(), 1);
+    assert.equal(pingCall.mock.callCount(), 1);
+    await pingCall.mock.calls[0].result;
 });

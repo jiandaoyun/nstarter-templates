@@ -6,7 +6,7 @@
     "build": "rimraf dist && tsc -p tsconfig.build.json",
     "build:watch": "tsc -p tsconfig.build.json --watch",
     "start": "node ./dist/app.js",
-    "test": "nyc --nycrc-path ../.nycrc mocha --config ../.mocharc.yml",
+    "test": "c8 --config ../.c8rc.json node --stack-trace-limit=100 --require ts-node/register --test --test-timeout=5000 --test-force-exit \"test/**/*.test.ts\"",
     "eslint": "eslint ./src",
     "eslint:html": "npm run eslint -- --output-file ./lint/eslint.html --format html",
     "circular": "nstarter-circular ./src",

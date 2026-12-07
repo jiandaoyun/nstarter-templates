@@ -2,7 +2,7 @@
   "extends": "./tsconfig.build.json",
   "compilerOptions": {
     "rootDir": ".",
-    "types": ["node", "mocha"]
+    "types": ["node"]
   },
   "include": [
     "src/**/*",
