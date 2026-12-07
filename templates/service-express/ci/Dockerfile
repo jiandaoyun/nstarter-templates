@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7-labs
-ARG NODE_IMAGE=node:22.19.0-alpine
+ARG NODE_IMAGE=node:24.22.3-alpine
 
 # 基础运行环境
 FROM ${NODE_IMAGE} AS base-env
@@ -15,7 +15,7 @@ ENV TZ=UTC \
     UV_THREADPOOL_SIZE='128' \
     NODE_OPTIONS='--max_old_space_size=2048'
 
-COPY ./package.json ./package-lock.json ./.npmrc VERSION ./
+COPY ./package*.json ./.npmrc VERSION ./
 COPY --parents modules/*/package.json server/package.json ./
 
 RUN npm install --omit=dev
@@ -44,10 +44,10 @@ COPY --from=test /var/app/server/coverage/ ./coverage
 FROM compile AS artifacts
 # 服务端编译结果
 RUN mkdir output && \
-    mv ./resources ./conf.d ./web ./VERSION ./LICENSE ./output && \
+    mv ./conf.d ./web ./VERSION ./LICENSE ./output && \
     mv ./modules ./server ./output && \
     rm -rf `ls -d output/modules/*/* | grep -Ev "dist|package.json"` && \
-    rm -rf `ls -d output/server/* | grep -Ev "dist|package.json"`
+    rm -rf `ls -d output/server/* | grep -Ev "dist|resources|package.json"`
 
 # 运行环境容器
 FROM base-env AS runtime

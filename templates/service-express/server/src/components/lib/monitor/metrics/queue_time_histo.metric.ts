@@ -9,8 +9,8 @@ import { BaseMetric, Histogram } from 'nstarter-metrics';
 /**
  * 队列执行时间分布统计
  */
-class QueueJobTimeHistogramMetric extends BaseMetric<Histogram<string>> {
-    protected _metric = new Histogram({
+class QueueJobTimeHistogramMetric extends BaseMetric<Histogram<'queue'>> {
+    protected _metric = new Histogram<'queue'>({
         name: 'fx_queue_job_time_histo',
         help: '队列任务时间分布',
         labelNames: ['queue'],

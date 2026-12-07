@@ -1,14 +1,14 @@
 import { AbstractEntity } from 'nstarter-entity';
 
-import { IServerConf } from './server.config';
-import { IStorageConf } from './storage.config';
-import { ISystemConf } from './system.config';
-import { IComponentsConf } from './components.config';
+import { IServerConf } from './server.config.js';
+import { IStorageConf } from './storage.config.js';
+import { ISystemConf } from './system.config.js';
+import { IComponentsConf } from './components.config.js';
 
 /**
  * 配置对象实体
  */
-export class Config extends AbstractEntity {
+export class AppConfig extends AbstractEntity {
     env: string;
     hostname: string;
     version: string;

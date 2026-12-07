@@ -1,6 +1,6 @@
 import { Schema } from 'mongoose';
-import { mongodb } from '../components';
-import type { IUserModel } from './types';
+import { mongodb } from '../components/index.js';
+import type { IUserModel } from './types/index.js';
 
 const db = mongodb;
 
@@ -17,4 +17,4 @@ userSchema.index({ username: 1 });
 userSchema.index({ email: 1 }, { sparse: true });
 userSchema.index({ phone: 1 }, { sparse: true });
 
-export const userModel = db.model('user', userSchema);
+export const userModel = db.model<IUserModel>('user', userSchema);

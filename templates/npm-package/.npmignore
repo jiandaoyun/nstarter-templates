@@ -1,5 +1,9 @@
 node_modules/
 
+!/dist/
+/dist/.build/
+/dist/*.tsbuildinfo
+
 .vscode/
 .idea/
 
@@ -12,14 +16,12 @@ node_modules/
 coverage/
 .nyc_output/
 
-.mocharc.yml
-.nycrc
+.c8rc.json
 
 test/
 
 jenkinsfile.gvy
 
 /lint/
-/.eslintignore
-/.eslintrc.js
+/eslint.config.js
 

@@ -1,7 +1,7 @@
 import { BaseComponent, component, Logger } from 'nstarter-core';
 import { RedisConnector } from 'nstarter-redis';
 
-import { config } from '../config';
+import { config } from '../config.js';
 
 @component()
 export class RedisComponent extends BaseComponent {

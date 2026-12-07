@@ -1,6 +1,7 @@
-import fs from 'fs';
+import fs from 'node:fs';
+import path from 'node:path';
 import { glob } from 'glob';
-import { createHash } from 'crypto';
+import { createHash } from 'node:crypto';
 import * as TJS from 'typescript-json-schema';
 
 const config = {
@@ -10,16 +11,6 @@ const config = {
 
 const globMatch = `${ config.entityDir }/**/*.ts`;
 const hashFile = `${ config.schemaFile }.sha1sum`;
-
-const searchEntityFiles = async () => {
-    return await glob(globMatch, {
-        cwd: './',
-        root: './',
-        mark: true,
-        dot: true,
-        ignore: []
-    });
-};
 
 /**
  * 生成文件内容 hash
@@ -34,35 +25,49 @@ const generateHash = async (files: string[]) => {
     return shasum.digest('hex');
 };
 
-const buildSchema = async () => {
-    await TJS.exec(globMatch, '*', {
-        ...TJS.getDefaultArgs(),
+const buildSchema = (files: string[]) => {
+    const { ts } = TJS;
+    const project = ts.getParsedCommandLineOfConfigFile(path.resolve('tsconfig.build.json'), {}, {
+        ...ts.sys,
+        onUnRecoverableConfigFileDiagnostic(error) {
+            throw new Error(ts.flattenDiagnosticMessageText(error.messageText, '\n'));
+        }
+    });
+    if (!project) {
+        throw new Error('Unable to load tsconfig.build.json');
+    }
+    if (project.errors.length) {
+        throw new Error(ts.flattenDiagnosticMessageText(project.errors[0].messageText, '\n'));
+    }
+    const sources = files.map(file => path.resolve(file).split(path.sep).join('/'));
+    const program = ts.createProgram(sources, project.options);
+    const schema = TJS.generateSchema(program, '*', {
         required: true,
         excludePrivate: true,
-        ignoreErrors: true,
-        noExtraProps: true,
-        out: config.schemaFile
-    });
+        noExtraProps: true
+    }, sources);
+    if (!schema?.definitions || !Object.keys(schema.definitions).length) {
+        throw new Error('No entity schema definitions found');
+    }
+    fs.mkdirSync(path.dirname(config.schemaFile), { recursive: true });
+    fs.writeFileSync(config.schemaFile, JSON.stringify(schema, null, 4) + '\n');
 };
 
 const runSchemaCheck = async () => {
-    const files = await searchEntityFiles();
+    const files = await glob(globMatch, { dot: true });
     let oriHash = '';
     try {
         oriHash = fs.readFileSync(hashFile, 'utf-8');
     } catch (err) {}
 
     const hash = await generateHash(files);
-    if (oriHash === hash) {
-        // 无内容变更
+    if (!process.argv.includes('--force') && fs.existsSync(config.schemaFile) && oriHash === hash) {
         return;
-    } else {
-        console.log(`Entity files have been modified, re-generate json-schema files...`);
-        await buildSchema();
-        fs.writeFileSync(hashFile, hash, 'utf-8');
     }
+    buildSchema(files);
+    fs.writeFileSync(hashFile, hash, 'utf-8');
 };
 
-if (require.main === module) {
-    runSchemaCheck().then();
+if (import.meta.main) {
+    await runSchemaCheck();
 }

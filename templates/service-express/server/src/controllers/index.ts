@@ -1,5 +1,5 @@
 import { getCtl, registerCtl } from 'nstarter-core';
-import { DemoController } from './demo.controller';
+import { DemoController } from './demo.controller.js';
 
 registerCtl(DemoController);
 

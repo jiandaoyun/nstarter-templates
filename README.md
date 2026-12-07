@@ -13,7 +13,7 @@
   - 适用于开发通用 npm 包
 
 - `function-compute-aliyun` - 函数计算工程模板 (阿里云)
-  - TypeScript + Node.js 20 + 阿里云函数计算
+  - TypeScript + Node.js 24 + 阿里云函数计算
   - 适用于开发阿里云函数计算服务
 
 ## 模板工程

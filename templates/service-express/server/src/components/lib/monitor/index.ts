@@ -1,1 +1,1 @@
-export { MetricsMonitor, metricsMonitor } from './monitor';
+export { MetricsMonitor, metricsMonitor } from './monitor.js';

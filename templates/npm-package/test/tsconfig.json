@@ -1,0 +1,12 @@
+{
+  "extends": "nstarter-tsconfig",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "../dist/.build/test",
+    "typeRoots": null,
+    "types": ["node"]
+  },
+  "include": [
+    "**/*.ts"
+  ]
+}

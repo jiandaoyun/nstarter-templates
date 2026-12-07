@@ -2,7 +2,7 @@ import _ from 'lodash';
 
 import type { ErrorBuilder} from 'nstarter-core';
 import { NsError, registerErrorMessages } from 'nstarter-core';
-import { ErrorTypes, errorMessages } from './err_msgs';
+import { ErrorTypes, errorMessages } from './err_msgs.js';
 
 registerErrorMessages(errorMessages);
 

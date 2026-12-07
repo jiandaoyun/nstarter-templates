@@ -1,5 +1,47 @@
 # Changelog
 
+## 5.0.0
+
+* 基础环境升级
+  - Node.js >= 24.22.3
+  - npm >= 11.19.1
+  - 开发环境、CI 和运行镜像同步升级 Node.js 和 npm
+  - TypeScript -> 7.0.2
+  - `nstarter-tsconfig` -> 0.6.0
+  - ESLint -> 10
+  - `eslint-config-nstarter` -> 5。自定义规则及忽略项迁入 ESM 配置 `eslint.config.js`
+
+* 框架组件升级
+  - `nstarter-core` -> 1.4.0
+  - `nstarter-config` -> 0.5.0
+  - `nstarter-mongodb` -> 0.8.0
+    - `mongoose` -> 9.13.2
+  - `nstarter-redis` -> 0.5.0
+    - `connect-redis` 自 v9 起仅支持 `node-redis`，后续考虑基于 `ioredis` 封装会话 Store。
+  - `nstarter-rabbitmq` -> 0.11.0
+  - `nstarter-grpc` -> 0.7.0
+  - `nstarter-otel-trace` -> 0.2.0
+    - OpenTelemetry SDK -> 3.1.2
+    - OTLP 导出器 -> 0.302.0
+
+* 第三方组件升级
+  - `@sentry/node` -> 11.23.0，沿用 v10 的默认数据采集范围。自托管 Sentry 需升级至 26.4.2 或更高版本。[迁移说明](https://github.com/getsentry/sentry-javascript/blob/11.23.0/MIGRATION.md#upgrading-from-10x-to-11x)
+  - `express` -> 4.22.3
+  - `http-status` -> 2.1.0
+  - `cron` -> 4.4.2
+  - `i18next` -> 27.2.11
+  - `i18next-conv` -> 17.0.0
+  - `i18next-scanner` -> 4.8.0
+    - 使用 gettext 的历史项目迁移扫描器时，需核对生成的 `.pot` 是否保留全部 `msgid_plural` 条目。英文复数键从 `key` / `key_plural` 切换为 `key_one` / `key_other` 后，现有转换流程可能将两者输出为独立词条。[i18next 复数格式迁移说明](https://www.i18next.com/misc/older-migrations#v20xx-to-v2100)
+
+* 服务与工具调整
+  - `server` 切换到原生 ESM，相对导入和再导出使用 `.js` 扩展名，目录入口显式引用 `index.js`
+  - 实体 Schema 生成复用 `server/tsconfig.build.json`，与 i18n 扫描脚本均由 Node.js 直接执行，移除对 `ts-node` 的直接依赖
+  - Mocha 迁移至 `node:test`
+  - Chai 迁移至 `node:assert/strict`
+  - 测试先由 TypeScript 编译，MongoDB 测试独立管理连接和测试数据
+  - nyc 迁移至 c8 12，生成 LCOV 和 HTML 覆盖率报告
+
 ## 4.0.3
 
 * fix: 补充 monorepo 调整后，缺失的类型定义文件

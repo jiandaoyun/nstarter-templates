@@ -1,0 +1,23 @@
+edition: 3.0.0
+name: node24-http
+access: default
+
+resources:
+  http:
+    component: fc3
+    props:
+      region: ${env('REGION')}
+      functionName: ${env('FUNCTION_NAME')}
+      runtime: custom-container
+      handler: index.handler
+      timeout: 20
+      memorySize: 1024
+      customContainerConfig:
+        image: ${env('FC_IMAGE')}
+        port: 9000
+      triggers:
+        - triggerName: http
+          triggerType: http
+          triggerConfig:
+            authType: function
+            methods: [POST]

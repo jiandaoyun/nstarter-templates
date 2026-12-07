@@ -1,4 +1,4 @@
-import { demoQueue } from '../queue';
+import { demoQueue } from '../queue/index.js';
 import { queueProducerFactory } from 'nstarter-rabbitmq';
 
 /**

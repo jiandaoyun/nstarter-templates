@@ -1,68 +1,59 @@
 import { registerComponent, getComponent } from 'nstarter-core';
-import { beforeLoad } from './before';
+import { beforeLoad } from './before.js';
 
 // 组件加载前的前置行为
 beforeLoad();
 
+export function loadComponent<T>(componentClass: new () => T): T {
+    registerComponent(componentClass);
+    return getComponent<T>(componentClass);
+}
+
 //#module mongodb
-import { MongodbComponent } from './mongodb.component';
-registerComponent(MongodbComponent);
-export const mongodbComponent = getComponent<MongodbComponent>(MongodbComponent);
+import { MongodbComponent } from './mongodb.component.js';
+export const mongodbComponent = loadComponent(MongodbComponent);
 export const mongodb = mongodbComponent.db;
 //#endmodule mongodb
 
 //#module redis
-import { RedisComponent } from './redis.component';
-registerComponent(RedisComponent);
-export const redisComponent = getComponent<RedisComponent>(RedisComponent);
+import { RedisComponent } from './redis.component.js';
+export const redisComponent = loadComponent(RedisComponent);
 export const redis = redisComponent.redis;
 //#endmodule redis
 
 //#module rabbitmq
-import { RabbitMqComponent } from './rabbitmq.component';
-registerComponent(RabbitMqComponent);
-export const rabbitMqComponent = getComponent<RabbitMqComponent>(RabbitMqComponent);
+import { RabbitMqComponent } from './rabbitmq.component.js';
+export const rabbitMqComponent = loadComponent(RabbitMqComponent);
 export const amqp = rabbitMqComponent.amqp;
 //#endmodule rabbitmq
 
 //#module grpc_server
-import { GrpcServerComponent } from './grpc_server.component';
-registerComponent(GrpcServerComponent);
-export const grpcServer = getComponent<GrpcServerComponent>(GrpcServerComponent);
+import { GrpcServerComponent } from './grpc_server.component.js';
+export const grpcServer = loadComponent(GrpcServerComponent);
 //#endmodule grpc_server
 
 //#module grpc_client
-import { GrpcClientComponent } from './grpc_client.component';
-registerComponent(GrpcClientComponent);
-export const grpcClient = getComponent<GrpcClientComponent>(GrpcClientComponent);
+import { GrpcClientComponent } from './grpc_client.component.js';
+export const grpcClient = loadComponent(GrpcClientComponent);
 //#endmodule grpc_client
 
 //#module ws_server
-import { WsServerComponent } from './ws_server.component';
-registerComponent(WsServerComponent);
-export const wsServerComponent = getComponent<WsServerComponent>(WsServerComponent);
+import { WsServerComponent } from './ws_server.component.js';
+export const wsServerComponent = loadComponent(WsServerComponent);
 //#endmodule ws_server
 
 //#module ws_emitter
-import { WsEmitterComponent } from './ws_emitter.component';
-registerComponent(WsEmitterComponent);
-export const wsEmitter = getComponent<WsEmitterComponent>(WsEmitterComponent).emitter;
+import { WsEmitterComponent } from './ws_emitter.component.js';
+export const wsEmitter = loadComponent(WsEmitterComponent).emitter;
 //#endmodule ws_emitter
 
 //#module i18n
-import { I18nComponent } from './i18n.component';
-registerComponent(I18nComponent);
-export const i18n = getComponent<I18nComponent>(I18nComponent).i18n;
+import { I18nComponent } from './i18n.component.js';
+export const i18n = loadComponent(I18nComponent).i18n;
 //#endmodule i18n
 
 //#module monitor
-import { MonitorComponent } from './monitor.component';
-registerComponent(MonitorComponent);
-export const monitorComponent = getComponent<MonitorComponent>(MonitorComponent);
+import { MonitorComponent } from './monitor.component.js';
+export const monitorComponent = loadComponent(MonitorComponent);
 export const monitor = monitorComponent.monitor;
-//#endmodule monitor
-
-import { HttpServerComponent } from './http_server.component';
-registerComponent(HttpServerComponent);
-export const httpServerComponent = getComponent<HttpServerComponent>(HttpServerComponent);
 //#endmodule monitor

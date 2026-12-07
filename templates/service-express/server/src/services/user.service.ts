@@ -1,9 +1,9 @@
 import { service } from 'nstarter-core';
 import { repoSession, transaction } from 'nstarter-mongodb';
 import { cacheGet, cacheKey } from 'nstarter-cache';
-import type { IUserModel } from '../models';
-import { userRepo } from '../repositories';
-import { userCacheManager } from '../cache';
+import type { IUserModel } from '../models/index.js';
+import { userRepo } from '../repositories/index.js';
+import { userCacheManager } from '../cache/index.js';
 
 @service()
 export class UserService {

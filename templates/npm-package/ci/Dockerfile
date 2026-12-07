@@ -1,10 +1,10 @@
 # syntax=docker/dockerfile:1.7-labs
-ARG NODE_IMAGE=node:22.19.0-alpine
+ARG NODE_IMAGE=node:24.22.3-alpine
 
 # 基础构建环境
 FROM ${NODE_IMAGE} as build-env
 WORKDIR /var/opt/build
-COPY .npmrc package.json package-lock.json ./
+COPY .npmrc package*.json ./
 RUN npm install
 
 # 代码静态检查
@@ -22,7 +22,7 @@ RUN npm run test
 
 # 输出报告
 FROM scratch as test-report
-COPY --from=lint /var/app/lint ./lint
+COPY --from=lint /var/opt/build/lint ./lint
 COPY --from=test /var/opt/build/coverage/ ./coverage
 
 # 发布

@@ -1,19 +1,19 @@
 import _ from 'lodash';
-import os from 'os';
+import os from 'node:os';
 import winston, { format } from 'winston';
 import type Transport from 'winston-transport';
 import RotateFileTransport from 'winston-daily-rotate-file';
 import { LogLevel } from 'nstarter-core';
 //#module sentry
-import { SentryTransport } from './transports';
+import { SentryTransport } from './transports/index.js';
 //#endmodule sentry
 //#module otel_log
 import { OpenTelemetryTransportV3 } from '@opentelemetry/winston-transport';
-import { getOTelTransportFormat } from './otel';
+import { getOTelTransportFormat } from './otel.js';
 //#endmodule otel_log
 
-import { config } from '../../../config';
-import { Consts } from '../../../constants';
+import { config } from '../../../config.js';
+import { Consts } from '../../../constants/index.js';
 
 const errLevels = new Set<string>([LogLevel.error, LogLevel.warn]);
 

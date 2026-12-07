@@ -1,8 +1,8 @@
 import _ from 'lodash';
-import { demoConsumer } from './demo.consumer';
+import { demoConsumer } from './demo.consumer.js';
 import type { RabbitMqConsumer } from 'nstarter-rabbitmq';
 import { ConsumerEvents } from 'nstarter-rabbitmq';
-import { monitor } from '../../../components';
+import { monitor } from '../../../components/index.js';
 
 // 绑定消费事件监听
 const listenConsumerEvents = (consumer: RabbitMqConsumer<any>) => {

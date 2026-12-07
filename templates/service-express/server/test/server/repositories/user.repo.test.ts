@@ -1,46 +1,40 @@
-import chai from 'chai';
-// @ts-ignore
-import mocha from 'mocha';
-import { userRepo, IUserModel } from '../../../src/repositories';
-import { userModel } from '../../../src/models/user.model';
-
-const should = chai.should();
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { after, before, describe, it } from 'node:test';
+import { mongodbComponent } from '../../../src/components/index.js';
+import type { IUserModel } from '../../../src/models/index.js';
+import { userModel } from '../../../src/models/user.model.js';
+import { userRepo } from '../../../src/repositories/index.js';
 
 describe('UserRepo', () => {
     const testUser: IUserModel = {
-        username: 'test',
+        username: `test-${ randomUUID() }`,
         nickname: 'test',
-        email: 'test@163.com',
         password: '!passw0rd',
         salt: 'sa1t'
     };
+    const lookupUsername = `${ testUser.username }-lookup`;
 
-    it('createOne', async () => {
-        try {
-            const newUser = await userRepo().createOne(testUser);
-            should.exist(newUser);
-        } catch (err) {
-            should.not.exist(err);
-        }
-    });
-
-    it('findOneByUsername', async () => {
-        try {
-            const user = await userRepo().findOneByUsername(testUser.username);
-            should.exist(user);
-            user!.username.should.equal(testUser.username);
-        } catch (err) {
-            should.not.exist(err);
-        }
+    before(async () => {
+        await mongodbComponent.init();
     });
 
     after(async () => {
         try {
-            await userModel.deleteMany({
-                username: testUser.username
-            });
-        } catch (err) {
-            should.not.exist(err);
+            await userModel.deleteMany({ username: { $in: [testUser.username, lookupUsername] } });
+        } finally {
+            await mongodbComponent.shutdown();
         }
+    });
+
+    it('createOne: returns the created user', async () => {
+        const user = await userRepo().createOne(testUser);
+        assert.equal(user.username, testUser.username);
+    });
+
+    it('findOneByUsername: looks up an existing user', async () => {
+        await userModel.create({ ...testUser, username: lookupUsername });
+        const user = await userRepo().findOneByUsername(lookupUsername);
+        assert.equal(user?.username, lookupUsername);
     });
 });

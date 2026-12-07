@@ -2,16 +2,23 @@
   "name": "ns-app-server",
   "description": "",
   "private": true,
+  "type": "module",
+  "imports": {
+    "#server/package.json": "./package.json"
+  },
   "scripts": {
-    "build": "rimraf dist && tsc --build tsconfig.build.json",
-    "build:watch": "tsc --build tsconfig.build.json --watch",
+    "build": "rimraf dist && tsc -p tsconfig.build.json",
+    "build:watch": "tsc -p tsconfig.build.json --watch",
     "start": "node ./dist/app.js",
-    "test": "nyc --nycrc-path ../.nycrc mocha --config ../.mocharc.yml",
-    "eslint": "eslint --ext .js,.ts ./src",
+    "test": "rimraf dist/.build && tsc -p tsconfig.json --outDir dist/.build && c8 --config ../.c8rc.json node --stack-trace-limit=100 --test --test-timeout=5000 --test-force-exit \"dist/.build/test/**/*.test.js\"",
+    "eslint": "eslint ./src",
     "eslint:html": "npm run eslint -- --output-file ./lint/eslint.html --format html",
     "circular": "nstarter-circular ./src",
-    "json-schema": "typescript-json-schema \"./src/entities/**/*.ts\" \"*\" --out ./resources/entities.schema.json --required --excludePrivate --ignoreErrors --noExtraProps",
-    "tool:i18n-scan": "ts-node ./tools/i18n_scan.ts",
-    "tool:schema_check": "ts-node ./tools/schema_check.ts"
+    "json-schema": "node ./tools/schema_check.ts --force",
+    "tool:i18n-scan": "node ./tools/i18n_scan.ts",
+    "tool:schema_check": "node ./tools/schema_check.ts"
+  },
+  "dependencies": {
+    "ns-module": "*"
   }
 }

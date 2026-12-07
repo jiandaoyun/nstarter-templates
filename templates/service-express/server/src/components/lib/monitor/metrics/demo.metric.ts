@@ -1,8 +1,8 @@
 import { BaseMetric, Counter } from 'nstarter-metrics';
-import type { IDemoLabels } from './types';
+import type { IDemoLabels } from './types.js';
 
-class DemoMetric extends BaseMetric<Counter<string>> {
-    protected _metric = new Counter({
+class DemoMetric extends BaseMetric<Counter<'type'>> {
+    protected _metric = new Counter<'type'>({
         name: 'demo_count',
         help: 'Demo event count',
         labelNames: ['type']

@@ -3,9 +3,9 @@ import { ContextProvider, service } from 'nstarter-core';
 import type { RabbitMqProducer } from 'nstarter-rabbitmq';
 import { ProducerEvents } from 'nstarter-rabbitmq';
 
-import { demoProducer } from './demo.producer';
+import { demoProducer } from './demo.producer.js';
 //#module monitor
-import { monitor } from '../../../components';
+import { monitor } from '../../../components/index.js';
 //#endmodule monitor
 
 const producerList: RabbitMqProducer<any>[] = [

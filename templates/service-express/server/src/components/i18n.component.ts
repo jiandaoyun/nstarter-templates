@@ -1,5 +1,5 @@
 import { BaseComponent, component } from 'nstarter-core';
-import { I18n } from './lib/i18n';
+import { I18n } from './lib/i18n.js';
 
 @component()
 export class I18nComponent extends BaseComponent {

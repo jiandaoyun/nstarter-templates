@@ -1,3 +1,3 @@
-export * from "../models/types";
+export * from "../models/types/index.js";
 
-export { userModel } from "./user.model";
+export { userModel } from "./user.model.js";

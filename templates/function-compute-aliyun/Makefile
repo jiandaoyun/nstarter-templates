@@ -1,13 +1,8 @@
 docker-build:
-	docker buildx build --target=artifacts \
-		--progress=plain \
-		--file ci/Dockerfile \
-		-o dist\
-		.
+	docker buildx build --platform linux/amd64 --file ci/Dockerfile --tag "$(FC_IMAGE)" --load .
 
-deploy:
-	fun install
-	fun build
-	fun deploy -y
+deploy: docker-build
+	docker push "$(FC_IMAGE)"
+	s deploy -t s.yaml
 
-.PHONY: deploy
+.PHONY: docker-build deploy

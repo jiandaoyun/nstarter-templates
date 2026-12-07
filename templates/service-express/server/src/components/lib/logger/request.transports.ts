@@ -4,11 +4,11 @@ import type Transport from 'winston-transport';
 import RotateFileTransport from 'winston-daily-rotate-file';
 //#module otel_log
 import { OpenTelemetryTransportV3 } from '@opentelemetry/winston-transport';
-import { getOTelTransportFormat } from './otel';
+import { getOTelTransportFormat } from './otel.js';
 //#endmodule otel_log
 
-import { config } from '../../../config';
-import { Consts } from '../../../constants';
+import { config } from '../../../config.js';
+import { Consts } from '../../../constants/index.js';
 
 export const requestTransports: Transport[] = [];
 

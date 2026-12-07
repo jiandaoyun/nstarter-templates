@@ -16,9 +16,7 @@ coverage/
 .idea/
 
 ## Function Compute
-.fun/
-.fcli/
+.s/
 .env
-.Funfile.generated.dockerfile
 
 *.tt[fc]

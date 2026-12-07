@@ -9,8 +9,8 @@ import { BaseMetric, Counter } from 'nstarter-metrics';
 /**
  * 队列执行事件计数
  */
-class QueueJobTimeMetric extends BaseMetric<Counter<string>> {
-    protected _metric = new Counter({
+class QueueJobTimeMetric extends BaseMetric<Counter<'queue'>> {
+    protected _metric = new Counter<'queue'>({
         name: 'fx_queue_job_time',
         help: '队列任务执行时间',
         labelNames: ['queue']

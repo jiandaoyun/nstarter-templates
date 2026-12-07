@@ -1,4 +1,4 @@
-import http from 'http';
+import http from 'node:http';
 import express from 'express';
 //#module web
 import session from 'express-session';
@@ -11,27 +11,30 @@ import cookieParser from 'cookie-parser';
 import {
     component,
     initRequestId,
+    //#module redis|i18n|monitor
     injectComponent,
+    //#endmodule redis|i18n|monitor
     RequestLogger,
     ContextProvider,
     BaseComponent,
     Logger
 } from 'nstarter-core';
+import { loadComponent } from './index.js';
 //#module redis
-import type { RedisComponent } from './redis.component';
+import type { RedisComponent } from './redis.component.js';
 //#endmodule redis
 //#module i18n
-import type { I18nComponent } from './i18n.component';
+import type { I18nComponent } from './i18n.component.js';
 //#endmodule i18n
 //#module monitor
-import type { MonitorComponent } from './monitor.component';
+import type { MonitorComponent } from './monitor.component.js';
 //#endmodule monitor
 
 //#module web
-import { config } from '../config';
-import { Consts } from '../constants';
-import { router, securityMiddlewares } from '../routes';
-import { ErrorHandler } from '../routes/middlewares/error.handler';
+import { config } from '../config.js';
+import { Consts } from '../constants/index.js';
+import { router, securityMiddlewares } from '../routes/index.js';
+import { ErrorHandler } from '../routes/middlewares/error.handler.js';
 //#endmodule web
 
 @component()
@@ -189,3 +192,5 @@ export class HttpServerComponent extends BaseComponent {
         });
     }
 }
+
+export const httpServerComponent = loadComponent(HttpServerComponent);

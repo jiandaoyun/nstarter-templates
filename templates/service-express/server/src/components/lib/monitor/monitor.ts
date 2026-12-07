@@ -1,7 +1,7 @@
 import type { IReqLabels} from 'nstarter-metrics';
 import { MetricsMonitor as NsMetricsMonitor } from 'nstarter-metrics';
 
-import type { IDemoLabels } from './metrics';
+import type { IDemoLabels } from './metrics/index.js';
 import {
     demoMetric,
     //#module rabbitmq
@@ -9,7 +9,7 @@ import {
     queueJobTimeHistogramMetric,
     queueJobTimeMetric
     //#endmodule rabbitmq
-} from './metrics';
+} from './metrics/index.js';
 
 /**
  * 监控指标扩展注册

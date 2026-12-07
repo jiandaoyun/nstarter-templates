@@ -1,4 +1,8 @@
 {
   "extends": "nstarter-tsconfig/esm",
-  "compilerOptions": {}
+  "compilerOptions": {
+    "types": [
+      "node"
+    ]
+  }
 }

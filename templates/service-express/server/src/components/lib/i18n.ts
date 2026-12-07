@@ -1,14 +1,16 @@
 import _ from 'lodash';
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 import type { Request, RequestHandler } from 'express';
 
-import { config } from '../../config';
-import { Consts } from '../../constants';
+import { config } from '../../config.js';
+import { Consts } from '../../constants/index.js';
+import { serverDir } from '../../pkg.js';
 import type { i18n, ResourceLanguage, TFunction, TOptions } from 'i18next';
 import i18next from 'i18next';
+import { gettextToI18next } from 'i18next-conv';
 
-const _translationPath = path.join(__dirname, '../../../resources/i18n/');
+const _translationPath = path.join(serverDir, 'resources/i18n');
 
 interface I18nOptions {
     namespace: string;
@@ -49,7 +51,6 @@ export class I18n {
             ns: o.namespace,
             supportedLngs: this._locales,
             fallbackLng: o.defaultLocale,
-            compatibilityJSON: 'v4',
             lowerCaseLng: true,
             keySeparator: false,
             interpolation: {
@@ -60,9 +61,6 @@ export class I18n {
     }
 
     private async _loadTranslations() {
-        // fixme esm support
-        const { gettextToI18next } = await import('i18next-conv');
-
         const files = fs.readdirSync(_translationPath);
         const translationFiles = _.filter(files, (file) =>
             path.extname(file) === '.po'
@@ -100,7 +98,7 @@ export class I18n {
     /**
      * Translator method
      */
-    public t(key: string, locale?: string, options?: TOptions): string {
+    public t(key: string, locale?: string, options?: TOptions & { context?: string }): string {
         const targetLocale = locale || config.system.locale;
         const translator = this._getTranslator(targetLocale);
         if (options) {

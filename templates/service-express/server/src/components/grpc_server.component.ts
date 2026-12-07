@@ -1,6 +1,6 @@
 import { BaseComponent, component, Logger } from 'nstarter-core';
 import { startGrpcServer, stopGrpcServer } from 'nstarter-grpc';
-import { config } from '../config';
+import { config } from '../config.js';
 
 
 @component()
