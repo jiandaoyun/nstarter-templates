@@ -28,6 +28,8 @@ export class SentryTransport extends Transport {
             release: config.version,
             environment: config.env,
             serverName: config.hostname,
+            // 全局 TracerProvider 由应用的 OpenTelemetry 组件管理。
+            enableOpenTelemetrySetup: false,
             dataCollection: {
                 userInfo: false,
                 cookies: false,
