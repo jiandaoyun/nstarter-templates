@@ -65,4 +65,3 @@ export const monitor = monitorComponent.monitor;
 import { HttpServerComponent } from './http_server.component';
 registerComponent(HttpServerComponent);
 export const httpServerComponent = getComponent<HttpServerComponent>(HttpServerComponent);
-//#endmodule monitor

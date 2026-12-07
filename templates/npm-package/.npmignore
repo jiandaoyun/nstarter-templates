@@ -20,6 +20,5 @@ test/
 jenkinsfile.gvy
 
 /lint/
-/.eslintignore
-/.eslintrc.js
+/eslint.config.cjs
 

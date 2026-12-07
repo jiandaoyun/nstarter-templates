@@ -3,15 +3,14 @@
   "private": true,
   "exports": {
     ".": {
-      "default": "./dist/index.js",
       "types": "./dist/index.d.ts",
       "development": "./src/index.ts",
-      "require": "./dist/index.js"
+      "default": "./dist/index.js"
     }
   },
   "scripts": {
-    "build": "rimraf dist && tsc --build tsconfig.json",
-    "eslint": "eslint --ext .js,.ts ./src",
+    "build": "rimraf dist && tsc -p tsconfig.json",
+    "eslint": "eslint ./src",
     "eslint:html": "npm run eslint -- --output-file ./lint/eslint.html --format html"
   }
 }

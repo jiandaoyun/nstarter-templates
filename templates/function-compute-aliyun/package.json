@@ -2,18 +2,27 @@
   "name": "fun-app",
   "private": true,
   "scripts": {
-    "build": "rimraf ./dist && tsc --build tsconfig.json",
-    "start": "fun local start",
-    "eslint": "eslint --config .eslintrc.js --ext .ts --quiet ./src"
+    "build": "rimraf ./dist && tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "eslint": "eslint ./src"
   },
   "dependencies": {
     "raw-body": "3.0.1"
   },
   "devDependencies": {
-    "@types/node": "^22.18.5",
-    "eslint": "^8.56.0",
-    "eslint-config-nstarter": "^4.1.0",
-    "nstarter-tsconfig": "0.5.0",
-    "typescript": "~5.9.2"
+    "@stylistic/eslint-plugin": "6.0.1",
+    "@types/node": "^24.10.1",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "eslint": "^10.16.0",
+    "eslint-config-nstarter": "^5.0.0",
+    "globals": "17.15.0",
+    "nstarter-tsconfig": "0.6.0",
+    "rimraf": "^6.1.4",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "typescript-eslint": "8.74.0"
+  },
+  "engines": {
+    "node": ">=24.22.3",
+    "npm": ">=11.19.1"
   }
 }

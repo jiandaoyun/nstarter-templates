@@ -35,11 +35,10 @@ const generateHash = async (files: string[]) => {
 };
 
 const buildSchema = async () => {
-    await TJS.exec(globMatch, '*', {
+    await TJS.exec('./tsconfig.schema.json', '*', {
         ...TJS.getDefaultArgs(),
         required: true,
         excludePrivate: true,
-        ignoreErrors: true,
         noExtraProps: true,
         out: config.schemaFile
     });

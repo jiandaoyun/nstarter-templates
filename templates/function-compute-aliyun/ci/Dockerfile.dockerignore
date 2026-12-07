@@ -27,8 +27,6 @@ Makefile
 .ns_template/
 
 
-## funcraft
-.fun/
-.fcli/
+## Function Compute
 .env
-.Funfile.generated.dockerfile
+.s/

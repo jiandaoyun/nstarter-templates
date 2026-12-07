@@ -47,13 +47,11 @@ modules:
     default: true
     files:
       - server/src/components/redis.component.ts
-      - server/src/components/lib/database/redis.connection.ts
     config:
       - storage.redis
     packages:
       - connect-redis
-      - ioredis
-      - '@types/ioredis'
+      - nstarter-redis
 
   - name: rabbitmq
     label: Message Queue (Rabbitmq)
@@ -62,9 +60,9 @@ modules:
     files:
       - server/src/components/rabbitmq.component.ts
       - server/src/components/lib/database/amqp.connection.ts
-      - server/src/components/monitor/metrics/queue_count.metric.ts
-      - server/src/components/monitor/metrics/queue_time.metric.ts
-      - server/src/components/monitor/metrics/queue_time_histo.metric.ts
+      - server/src/components/lib/monitor/metrics/queue_count.metric.ts
+      - server/src/components/lib/monitor/metrics/queue_time.metric.ts
+      - server/src/components/lib/monitor/metrics/queue_time_histo.metric.ts
       - server/src/constants/queue.ts
       - server/src/services/queue.service/**
     config:
@@ -194,7 +192,8 @@ modules:
     config:
       - system.log.open_telemetry
     packages:
-      - '@opentelemetry/api-logs'
+      - '@opentelemetry/api'
+      - '@opentelemetry/semantic-conventions'
       - '@opentelemetry/exporter-logs-otlp-proto'
       - '@opentelemetry/resources'
       - '@opentelemetry/sdk-logs'
@@ -211,7 +210,11 @@ modules:
       - '@opentelemetry/auto-instrumentations-node'
       - '@opentelemetry/context-async-hooks'
       - '@opentelemetry/exporter-trace-otlp-proto'
-      - '@opentelemetry/instrumentation'
+      - '@opentelemetry/api'
+      - '@opentelemetry/core'
+      - '@opentelemetry/sdk-trace'
+      - '@opentelemetry/instrumentation-express'
+      - '@opentelemetry/semantic-conventions'
       - '@opentelemetry/resources'
       - 'nstarter-otel-trace'
 
@@ -221,9 +224,9 @@ modules:
     files:
       - server/src/components/monitor.component.ts
       - server/src/components/lib/monitor/**
-    conifg:
+    config:
       - system.monitor
-    package:
+    packages:
       - nstarter-metrics
 
   - name: util_axios
@@ -239,7 +242,7 @@ modules:
     default: true
     packages:
       - moment
-      - moment-timezone'
+      - moment-timezone
       - '@types/moment-timezone'
 
 module_types:

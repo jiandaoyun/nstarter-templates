@@ -16,7 +16,5 @@ ignore_files:
   - conf.d/config.override.*
   - package-lock.json
   - module.conf.yml
-  - .fun/**
-  - .fcli/**
+  - .s/**
   - .env
-  - .Funfile.generated.dockerfile

@@ -1,6 +1,9 @@
 {
   "extends": "nstarter-tsconfig",
   "compilerOptions": {
-    "sourceMap": false
+    "sourceMap": false,
+    "types": [
+      "node"
+    ]
   }
 }

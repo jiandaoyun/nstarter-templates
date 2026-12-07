@@ -1,6 +1,10 @@
 {
   "extends": "nstarter-tsconfig",
   "compilerOptions": {
-    "declaration": true
+    "declaration": true,
+    "typeRoots": null,
+    "types": [
+      "node"
+    ]
   }
 }

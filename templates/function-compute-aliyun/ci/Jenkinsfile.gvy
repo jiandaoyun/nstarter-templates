@@ -1,39 +1,22 @@
 #!groovy
 pipeline {
-    agent {
-        node { label 'aliyun' }
-    }
+    agent { label 'aliyun' }
 
     options {
         disableConcurrentBuilds()
         buildDiscarder(logRotator(numToKeepStr: '5', artifactNumToKeepStr: '3'))
     }
 
-    environment {
-        DOCKER_BUILDKIT = "1"
-        REGION = 'cn-hangzhou'
-        TIMEOUT = '10'
-        RETRIES = '3'
-        ACCOUNT_ID=credentials('aliyun-account-id')
-        ACCESS_KEY_ID=credentials('aliyun-fc-ak')
-        ACCESS_KEY_SECRET=credentials('aliyun-fc-aks')
+    parameters {
+        string(name: 'REGION', defaultValue: 'cn-hangzhou', description: '函数和 ACR 的地域')
+        string(name: 'FUNCTION_NAME', defaultValue: '', description: '目标函数名')
+        string(name: 'FC_IMAGE', defaultValue: '', description: '含版本标签的 ACR 镜像地址')
     }
+
     stages {
-        stage('Prepare') {
-            steps {
-                sh(script: 'fun --version', label: 'funcraft')
-            }
-        }
-        stage ('Release') {
-            steps {
-                sh(script: "make docker-build", label: 'build')
-                sh(script: 'fun install')
-                sh(script: 'fun build')
-            }
-        }
         stage('Deploy') {
             steps {
-                sh(script: 'fun deploy -y')
+                sh 'make deploy'
             }
         }
     }

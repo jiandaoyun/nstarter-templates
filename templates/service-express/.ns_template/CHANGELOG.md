@@ -1,5 +1,9 @@
 # Changelog
 
+## 未发布
+
+* 采用 Node.js 24、TypeScript 7、ESLint 10 和 nstarter-core 1.4 候选版本。更新 MongoDB、Redis、消息队列和可观测性插件，实体 Schema 随构建工具单独生成。
+
 ## 4.0.3
 
 * fix: 补充 monorepo 调整后，缺失的类型定义文件

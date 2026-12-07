@@ -1,18 +1,11 @@
 //#module mongodb
-import { mongodb, mongodbComponent } from '../src/components';
-//#endmodule mongodb
+import { mongodbComponent } from '../src/components';
 
-describe('connectDB', () => {
-    //#module mongodb
-    before((done) => {
-        mongodbComponent.init().then();
-        mongodb.once('open', () => {
-            console.log('mongodb connected');
-            done();
-        });
-    });
-    //#endmodule mongodb
-    it('check', (done) => {
-        done()
-    });
+before(async () => {
+    await mongodbComponent.init();
 });
+
+after(async () => {
+    await mongodbComponent.shutdown();
+});
+//#endmodule mongodb

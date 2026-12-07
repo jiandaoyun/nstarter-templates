@@ -8,7 +8,7 @@ import { IComponentsConf } from './components.config';
 /**
  * 配置对象实体
  */
-export class Config extends AbstractEntity {
+export class AppConfig extends AbstractEntity {
     env: string;
     hostname: string;
     version: string;

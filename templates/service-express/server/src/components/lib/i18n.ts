@@ -100,7 +100,7 @@ export class I18n {
     /**
      * Translator method
      */
-    public t(key: string, locale?: string, options?: TOptions): string {
+    public t(key: string, locale?: string, options?: TOptions & { context?: string }): string {
         const targetLocale = locale || config.system.locale;
         const translator = this._getTranslator(targetLocale);
         if (options) {

@@ -1,5 +1,9 @@
 # Changelog
 
+## 未发布
+
+* 构建使用 TypeScript 7 与 nstarter-tsconfig 0.6 的 npm 和 ESM 预设。包入口分别声明 CommonJS、ESM 和类型产物。
+
 ## 0.3.0
 
 * 升级 nstarter 框架 (nstarter-core -> 1.2.0)

@@ -1,10 +1,14 @@
 {
-  "extends": "nstarter-tsconfig",
+  "extends": "./tsconfig.build.json",
   "compilerOptions": {
+    "rootDir": ".",
+    "types": ["node", "mocha"]
   },
   "include": [
-    "${configDir}/src/**/*",
-    "${configDir}/test/**/*",
-    "${configDir}/tools/**/*"
+    "src/**/*",
+    "test/**/*",
+    "tools/**/*",
+    "typings/**/*.d.ts",
+    "../typings/**/*.d.ts"
   ]
 }

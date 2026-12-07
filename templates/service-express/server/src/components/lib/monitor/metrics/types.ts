@@ -1,5 +1,5 @@
 import type { LabelValues } from 'nstarter-metrics';
 
-export interface IDemoLabels extends LabelValues<string> {
+export interface IDemoLabels extends LabelValues<'type'> {
     type: string;
 }

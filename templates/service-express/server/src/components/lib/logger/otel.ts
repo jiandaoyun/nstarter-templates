@@ -1,27 +1,20 @@
 import { BatchLogRecordProcessor, LoggerProvider } from '@opentelemetry/sdk-logs';
-import { logs } from '@opentelemetry/api-logs';
+import { logs } from '@opentelemetry/api';
 import { OTLPLogExporter } from '@opentelemetry/exporter-logs-otlp-proto';
 import { resourceFromAttributes } from '@opentelemetry/resources';
 import { ATTR_SERVICE_VERSION, ATTR_SERVICE_NAME } from '@opentelemetry/semantic-conventions';
 import { ATTR_HOST_NAME } from '@opentelemetry/semantic-conventions/incubating';
 import { format } from 'winston';
 import { ContextProvider } from 'nstarter-core';
+//#module mongodb
 import { ObjectId } from 'nstarter-mongodb';
+//#endmodule mongodb
 
 import { config } from '../../../config';
 import { pkg } from '../../../pkg';
 
 // OpenTelemetry 日志跟踪配置
 const otelConf = config.system.log.open_telemetry;
-const loggerProvider = new LoggerProvider({
-    resource: resourceFromAttributes({
-        [ATTR_SERVICE_NAME]: pkg.name,
-        [ATTR_SERVICE_VERSION]: config.version,
-        [ATTR_HOST_NAME]: config.hostname,
-        'service_env': config.env
-    })
-});
-
 // 请求头参数处理
 const headers: Record<string, string> = {
     ...otelConf?.headers
@@ -30,15 +23,17 @@ if (otelConf?.token) {
     headers['Authorization'] = `Basic ${ otelConf.token }`;
 }
 
-loggerProvider.addLogRecordProcessor(
-    new BatchLogRecordProcessor(
-        new OTLPLogExporter({
-            url: otelConf?.endpoint,
-            headers,
-            concurrencyLimit: 1,
-        })
-    )
-);
+const loggerProvider = new LoggerProvider({
+    resource: resourceFromAttributes({
+        [ATTR_SERVICE_NAME]: pkg.name,
+        [ATTR_SERVICE_VERSION]: config.version,
+        [ATTR_HOST_NAME]: config.hostname,
+        'service_env': config.env
+    }),
+    processors: [new BatchLogRecordProcessor({
+        exporter: new OTLPLogExporter({ url: otelConf?.endpoint, headers, concurrencyLimit: 1 })
+    })]
+});
 
 if (otelConf?.enabled) {
     // 全局注册
@@ -61,11 +56,13 @@ const getOTelTransportFormat = (logger: string) => {
             const meta = info.metadata as any;
             for (const [key, val] of Object.entries(meta)) {
                 if (typeof val === 'object') {
+                    //#module mongodb
                     // 处理value 本身就是ObjectId情况
                     if (val instanceof ObjectId) {
                         meta[key] = val.toString();
                         continue;
                     }
+                    //#endmodule mongodb
                     try {
                         // 序列化
                         meta[key] = JSON.stringify(val);

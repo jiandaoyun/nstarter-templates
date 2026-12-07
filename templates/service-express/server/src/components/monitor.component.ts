@@ -3,7 +3,13 @@ import { Router } from 'express';
 import URL from 'url';
 import httpStatus from 'http-status';
 
-import { BaseComponent, component, injectComponent } from 'nstarter-core';
+import {
+    BaseComponent,
+    component,
+    //#module redis|mongodb
+    injectComponent
+    //#endmodule redis|mongodb
+} from 'nstarter-core';
 import { metricsView } from 'nstarter-metrics';
 import type { MetricsMonitor } from './lib/monitor';
 import { metricsMonitor } from './lib/monitor';
