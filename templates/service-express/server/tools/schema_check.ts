@@ -1,4 +1,5 @@
 import fs from 'fs';
+import path from 'node:path';
 import { glob } from 'glob';
 import { createHash } from 'crypto';
 import * as TJS from 'typescript-json-schema';
@@ -34,14 +35,32 @@ const generateHash = async (files: string[]) => {
     return shasum.digest('hex');
 };
 
-const buildSchema = async () => {
-    await TJS.exec('./tsconfig.schema.json', '*', {
-        ...TJS.getDefaultArgs(),
+const buildSchema = (files: string[]) => {
+    const { ts } = TJS;
+    const project = ts.getParsedCommandLineOfConfigFile(path.resolve('tsconfig.build.json'), {}, {
+        ...ts.sys,
+        onUnRecoverableConfigFileDiagnostic(error) {
+            throw new Error(ts.flattenDiagnosticMessageText(error.messageText, '\n'));
+        }
+    });
+    if (!project) {
+        throw new Error('Unable to load tsconfig.build.json');
+    }
+    if (project.errors.length) {
+        throw new Error(ts.flattenDiagnosticMessageText(project.errors[0].messageText, '\n'));
+    }
+    const sources = files.map(file => path.resolve(file).split(path.sep).join('/'));
+    const program = ts.createProgram(sources, project.options);
+    const schema = TJS.generateSchema(program, '*', {
         required: true,
         excludePrivate: true,
-        noExtraProps: true,
-        out: config.schemaFile
-    });
+        noExtraProps: true
+    }, sources);
+    if (!schema?.definitions || !Object.keys(schema.definitions).length) {
+        throw new Error('No entity schema definitions found');
+    }
+    fs.mkdirSync(path.dirname(config.schemaFile), { recursive: true });
+    fs.writeFileSync(config.schemaFile, JSON.stringify(schema, null, 4) + '\n');
 };
 
 const runSchemaCheck = async () => {
@@ -52,14 +71,11 @@ const runSchemaCheck = async () => {
     } catch (err) {}
 
     const hash = await generateHash(files);
-    if (oriHash === hash) {
-        // 无内容变更
+    if (!process.argv.includes('--force') && fs.existsSync(config.schemaFile) && oriHash === hash) {
         return;
-    } else {
-        console.log(`Entity files have been modified, re-generate json-schema files...`);
-        await buildSchema();
-        fs.writeFileSync(hashFile, hash, 'utf-8');
     }
+    buildSchema(files);
+    fs.writeFileSync(hashFile, hash, 'utf-8');
 };
 
 if (require.main === module) {
