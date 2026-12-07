@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { Parser } from 'i18next-scanner';
+import { i18nextToPot } from 'i18next-conv';
 
 const config = {
     debug: true,
@@ -88,9 +89,6 @@ class I18nScanner {
  * 执行扫描
  */
 const runScanner = async () => {
-    // fixme esm support
-    const { i18nextToPot } = await import('i18next-conv');
-
     try {
         const scanner = new I18nScanner();
         await scanner.scanDir(config.src);
@@ -111,8 +109,8 @@ const runScanner = async () => {
     }
 };
 
-if (require.main === module) {
-    runScanner().then();
-} else {
-    module.exports = I18nScanner;
+export { I18nScanner as default, I18nScanner as 'module.exports' };
+
+if (import.meta.main) {
+    await runScanner();
 }

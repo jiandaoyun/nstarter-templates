@@ -4,7 +4,7 @@ import type { Server} from 'node:http';
 import { ServerResponse } from 'node:http';
 import async from 'async';
 import type { IRedis } from 'nstarter-redis';
-import SocketIO from 'socket.io';
+import { Server as SocketServer } from 'socket.io';
 import { createAdapter } from '@socket.io/redis-adapter';
 import cookieParser from 'cookie-parser';
 import { RedisStore } from 'connect-redis';
@@ -17,7 +17,7 @@ import { config } from '../../../config.js';
 import { channels } from './channels/index.js';
 
 export class WebSocket {
-    public static createServer(redis: IRedis, server: Server): SocketIO.Server {
+    public static createServer(redis: IRedis, server: Server): SocketServer {
         const buildCookie = cookieParser(config.server.cookie.secret);
         const buildSession = session(_.extend(
             config.server.session,
@@ -30,7 +30,7 @@ export class WebSocket {
                 cookie: config.server.cookie.policy
             }
         ));
-        const io = new SocketIO.Server(server, {
+        const io = new SocketServer(server, {
             path: '/socket',
             serveClient: false,
             cors: {

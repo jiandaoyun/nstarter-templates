@@ -11,12 +11,15 @@ import cookieParser from 'cookie-parser';
 import {
     component,
     initRequestId,
+    //#module redis|i18n|monitor
     injectComponent,
+    //#endmodule redis|i18n|monitor
     RequestLogger,
     ContextProvider,
     BaseComponent,
     Logger
 } from 'nstarter-core';
+import { loadComponent } from './index.js';
 //#module redis
 import type { RedisComponent } from './redis.component.js';
 //#endmodule redis
@@ -189,3 +192,5 @@ export class HttpServerComponent extends BaseComponent {
         });
     }
 }
+
+export const httpServerComponent = loadComponent(HttpServerComponent);

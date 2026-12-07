@@ -1,3 +1,4 @@
+import { register as registerTracingHooks } from 'import-in-the-middle/register-hooks.mjs';
 import { OTLPTraceExporter } from '@opentelemetry/exporter-trace-otlp-proto';
 import { getNodeAutoInstrumentations } from '@opentelemetry/auto-instrumentations-node';
 import { ExpressLayerType } from '@opentelemetry/instrumentation-express';
@@ -73,6 +74,7 @@ export const trace = new TraceSDK({
  */
 export const startTrace = () => {
     if (isTraceEnabled) {
+        registerTracingHooks();
         trace.start();
     }
 };

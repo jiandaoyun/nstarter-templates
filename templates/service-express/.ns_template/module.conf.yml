@@ -75,6 +75,7 @@ modules:
     type: components
     default: true
     files:
+      - server/src/components/http_server.component.ts
       - web/views/**
       - web/public/**
       - server/src/routes/**
@@ -213,6 +214,7 @@ modules:
       - '@opentelemetry/api'
       - '@opentelemetry/core'
       - '@opentelemetry/sdk-trace'
+      - import-in-the-middle
       - '@opentelemetry/instrumentation-express'
       - '@opentelemetry/semantic-conventions'
       - '@opentelemetry/resources'

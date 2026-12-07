@@ -1,4 +1,4 @@
-import type SocketIO from 'socket.io';
+import type { Server as SocketServer } from 'socket.io';
 import { BaseComponent, component, injectComponent } from 'nstarter-core';
 
 import { WebSocket } from './lib/websocket/socket.js';
@@ -7,7 +7,7 @@ import type { HttpServerComponent } from './http_server.component.js';
 
 @component()
 export class WsServerComponent extends BaseComponent {
-    private _server: SocketIO.Server;
+    private _server: SocketServer;
 
     @injectComponent()
     private _redisComponent: RedisComponent;

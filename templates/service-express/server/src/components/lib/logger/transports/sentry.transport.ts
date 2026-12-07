@@ -3,7 +3,6 @@ import type { TransportStreamOptions } from 'winston-transport';
 import Transport from 'winston-transport';
 import type { SeverityLevel, NodeOptions} from '@sentry/node';
 import { init, withScope, captureException, captureMessage } from '@sentry/node';
-import { LEVEL } from 'triple-beam';
 import { config } from '../../../../config.js';
 
 interface SentryTransportOptions extends TransportStreamOptions, NodeOptions {}
@@ -14,6 +13,9 @@ const sentryLevelMap: Record<string, SeverityLevel> = {
     warn: 'warning',
     error: 'error'
 };
+
+// 沿用 Sentry 10 的默认采集范围。
+const deniedRequestFields = { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] };
 
 export class SentryTransport extends Transport {
     private readonly _dsn?: string;
@@ -26,6 +28,17 @@ export class SentryTransport extends Transport {
             release: config.version,
             environment: config.env,
             serverName: config.hostname,
+            dataCollection: {
+                userInfo: false,
+                cookies: false,
+                httpBodies: [],
+                httpHeaders: deniedRequestFields,
+                urlQueryParams: deniedRequestFields,
+                databaseQueryData: false,
+                queues: false,
+                graphQL: { document: false, variables: false },
+                genAI: { inputs: false, outputs: false }
+            },
             integrations: (integrations) =>
                 // prevent from exit
                 // @see https://github.com/getsentry/sentry-javascript/issues/1661#issuecomment-430666925
@@ -39,7 +52,7 @@ export class SentryTransport extends Transport {
         setImmediate(() => {
             this.emit('logged', info);
         });
-        const level = _.get(sentryLevelMap, info[LEVEL], 'error');
+        const level = _.get(sentryLevelMap, info[Symbol.for('level')], 'error');
         // @see https://github.com/winstonjs/winston#streams-objectmode-and-info-objects
         if (info.error) {
             // error info

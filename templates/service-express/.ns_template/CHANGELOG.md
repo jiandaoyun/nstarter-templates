@@ -1,10 +1,43 @@
 # Changelog
 
-## 未发布
+## 5.0.0
 
-* TypeScript 相对导入和再导出显式指向编译后的 `.js` 文件，目录入口使用 `index.js`。测试通过现有 tsconfig 预编译，再由 Node.js 执行。
-* 测试迁移到 `node:test` 和 `node:assert/strict`，覆盖率由 c8 生成。MongoDB 测试独立管理连接和测试数据。
-* 采用 Node.js 24、TypeScript 7、ESLint 10 和 nstarter-core 1.4 候选版本。更新 MongoDB、Redis、消息队列和可观测性插件，实体 Schema 随构建工具单独生成。
+* 基础环境升级
+  - Node.js >= 24.22.3
+  - npm >= 11.19.1
+  - 开发环境、CI 和运行镜像同步升级 Node.js 和 npm
+  - TypeScript -> 7.0.2
+  - `nstarter-tsconfig` -> 0.6.0
+  - ESLint -> 10
+  - `eslint-config-nstarter` -> 5。自定义规则及忽略项迁入 ESM 配置 `eslint.config.js`
+
+* 框架组件升级
+  - `nstarter-core` -> 1.4.0
+  - `nstarter-config` -> 0.5.0
+  - `nstarter-mongodb` -> 0.8.0
+    - `mongoose` -> 9.13.2
+  - `nstarter-redis` -> 0.5.0
+  - `nstarter-rabbitmq` -> 0.11.0
+  - `nstarter-grpc` -> 0.7.0
+  - `nstarter-otel-trace` -> 0.2.0
+    - OpenTelemetry SDK -> 3.1.2
+    - OTLP 导出器 -> 0.302.0
+
+* 第三方组件升级
+  - `@sentry/node` -> 11.23.0，沿用 v10 的默认数据采集范围。自托管 Sentry 需升级至 26.4.2 或更高版本。[迁移说明](https://github.com/getsentry/sentry-javascript/blob/11.23.0/MIGRATION.md#upgrading-from-10x-to-11x)
+  - `express` -> 4.22.3
+  - `http-status` -> 2.1.0
+  - `cron` -> 4.4.2
+  - `i18next` -> 27.2.11
+  - `i18next-conv` -> 17.0.0
+
+* 服务与工具调整
+  - `server` 切换到原生 ESM，相对导入和再导出使用 `.js` 扩展名，目录入口显式引用 `index.js`
+  - 实体 Schema 生成复用 `server/tsconfig.build.json`，与 i18n 扫描脚本均由 Node.js 直接执行，移除对 `ts-node` 的直接依赖
+  - Mocha 迁移至 `node:test`
+  - Chai 迁移至 `node:assert/strict`
+  - 测试先由 TypeScript 编译，MongoDB 测试独立管理连接和测试数据
+  - nyc 迁移至 c8 12，生成 LCOV 和 HTML 覆盖率报告
 
 ## 4.0.3
 

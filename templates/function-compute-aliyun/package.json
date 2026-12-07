@@ -1,13 +1,14 @@
 {
   "name": "fun-app",
   "private": true,
+  "type": "module",
   "scripts": {
     "build": "rimraf ./dist && tsc -p tsconfig.json",
     "start": "node dist/index.js",
     "eslint": "eslint ./src"
   },
   "dependencies": {
-    "raw-body": "3.0.2"
+    "raw-body": "4.0.0"
   },
   "devDependencies": {
     "@stylistic/eslint-plugin": "6.0.1",

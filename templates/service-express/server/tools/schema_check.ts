@@ -12,16 +12,6 @@ const config = {
 const globMatch = `${ config.entityDir }/**/*.ts`;
 const hashFile = `${ config.schemaFile }.sha1sum`;
 
-const searchEntityFiles = async () => {
-    return await glob(globMatch, {
-        cwd: './',
-        root: './',
-        mark: true,
-        dot: true,
-        ignore: []
-    });
-};
-
 /**
  * 生成文件内容 hash
  * @param files
@@ -64,7 +54,7 @@ const buildSchema = (files: string[]) => {
 };
 
 const runSchemaCheck = async () => {
-    const files = await searchEntityFiles();
+    const files = await glob(globMatch, { dot: true });
     let oriHash = '';
     try {
         oriHash = fs.readFileSync(hashFile, 'utf-8');
@@ -78,6 +68,6 @@ const runSchemaCheck = async () => {
     fs.writeFileSync(hashFile, hash, 'utf-8');
 };
 
-if (require.main === module) {
-    runSchemaCheck().then();
+if (import.meta.main) {
+    await runSchemaCheck();
 }

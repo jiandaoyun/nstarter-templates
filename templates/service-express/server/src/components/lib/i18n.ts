@@ -8,6 +8,7 @@ import { Consts } from '../../constants/index.js';
 import { serverDir } from '../../pkg.js';
 import type { i18n, ResourceLanguage, TFunction, TOptions } from 'i18next';
 import i18next from 'i18next';
+import { gettextToI18next } from 'i18next-conv';
 
 const _translationPath = path.join(serverDir, 'resources/i18n');
 
@@ -50,7 +51,6 @@ export class I18n {
             ns: o.namespace,
             supportedLngs: this._locales,
             fallbackLng: o.defaultLocale,
-            compatibilityJSON: 'v4',
             lowerCaseLng: true,
             keySeparator: false,
             interpolation: {
@@ -61,9 +61,6 @@ export class I18n {
     }
 
     private async _loadTranslations() {
-        // fixme esm support
-        const { gettextToI18next } = await import('i18next-conv');
-
         const files = fs.readdirSync(_translationPath);
         const translationFiles = _.filter(files, (file) =>
             path.extname(file) === '.po'
