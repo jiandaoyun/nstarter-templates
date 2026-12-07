@@ -1,6 +1,6 @@
 import type { RequestHandler} from 'express';
 import { Router } from 'express';
-import URL from 'url';
+import URL from 'node:url';
 import httpStatus from 'http-status';
 
 import {
@@ -11,13 +11,13 @@ import {
     //#endmodule redis|mongodb
 } from 'nstarter-core';
 import { metricsView } from 'nstarter-metrics';
-import type { MetricsMonitor } from './lib/monitor';
-import { metricsMonitor } from './lib/monitor';
+import type { MetricsMonitor } from './lib/monitor/index.js';
+import { metricsMonitor } from './lib/monitor/index.js';
 //#module redis
-import type { RedisComponent } from './redis.component';
+import type { RedisComponent } from './redis.component.js';
 //#endmodule redis
 //#module mongodb
-import type { MongodbComponent } from './mongodb.component';
+import type { MongodbComponent } from './mongodb.component.js';
 //#endmodule mongodb
 
 @component()

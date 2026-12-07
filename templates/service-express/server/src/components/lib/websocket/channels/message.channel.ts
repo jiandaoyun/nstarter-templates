@@ -2,8 +2,8 @@ import _ from 'lodash';
 import type { Socket } from 'socket.io';
 import type { Request } from 'express';
 
-import { BaseChannel } from './base.channel';
-import { Consts } from '../../../../constants';
+import { BaseChannel } from './base.channel.js';
+import { Consts } from '../../../../constants/index.js';
 
 class MessageChannel extends BaseChannel {
     public async connect(socket: Socket) {

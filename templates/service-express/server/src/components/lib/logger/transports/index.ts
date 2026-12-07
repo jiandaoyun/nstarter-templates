@@ -1,5 +1,5 @@
 //#module sentry
-import { SentryTransport } from './sentry.transport';
+import { SentryTransport } from './sentry.transport.js';
 
 export {
     SentryTransport

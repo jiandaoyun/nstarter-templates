@@ -1,5 +1,5 @@
 import { queueFactory } from 'nstarter-rabbitmq';
-import { amqp } from '../../../components';
+import { amqp } from '../../../components/index.js';
 
 /**
  * 队列任务示例

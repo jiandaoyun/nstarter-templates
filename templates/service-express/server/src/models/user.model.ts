@@ -1,6 +1,6 @@
 import { Schema } from 'mongoose';
-import { mongodb } from '../components';
-import type { IUserModel } from './types';
+import { mongodb } from '../components/index.js';
+import type { IUserModel } from './types/index.js';
 
 const db = mongodb;
 

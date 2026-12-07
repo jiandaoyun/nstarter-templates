@@ -1,6 +1,6 @@
-import * as SystemConsts from './system';
+import * as SystemConsts from './system.js';
 //#module rabbitmq
-import * as QueueConsts from './queue';
+import * as QueueConsts from './queue.js';
 //#endmodule rabbitmq
 
 export const Consts = {

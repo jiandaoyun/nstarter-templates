@@ -6,7 +6,7 @@
 
 import { BaseComponent, component } from 'nstarter-core';
 import { registerGrpcClientConfig } from 'nstarter-grpc';
-import { config } from '../config';
+import { config } from '../config.js';
 
 @component()
 export class GrpcClientComponent extends BaseComponent {

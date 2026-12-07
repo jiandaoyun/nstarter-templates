@@ -1,6 +1,7 @@
 node_modules/
 
 !/dist/
+/dist/.build/
 /dist/*.tsbuildinfo
 
 .vscode/
@@ -22,5 +23,5 @@ test/
 jenkinsfile.gvy
 
 /lint/
-/eslint.config.cjs
+/eslint.config.js
 

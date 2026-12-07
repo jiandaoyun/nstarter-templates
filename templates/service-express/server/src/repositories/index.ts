@@ -1,1 +1,1 @@
-export { userRepo } from './user.repo';
+export { userRepo } from './user.repo.js';

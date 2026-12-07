@@ -13,7 +13,7 @@
     "build": "rimraf dist && npm run compile",
     "compile": "tsc --build tsconfig.json tsconfig.esm.json && node -p \"JSON.stringify({type:'module'})\" > dist/esm/package.json",
     "pretest": "npm run compile",
-    "test": "c8 node --stack-trace-limit=100 --test --test-timeout=5000 \"test/**/*.test.ts\"",
+    "test": "rimraf dist/.build/test && tsc -p test && c8 node --stack-trace-limit=100 --test --test-timeout=5000 \"dist/.build/test/**/*.test.js\"",
     "eslint": "eslint ./src",
     "eslint:html": "npm run eslint -- --output-file ./lint/eslint.html --format html",
     "clean": "rimraf dist lint coverage"

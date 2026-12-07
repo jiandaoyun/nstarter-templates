@@ -1,7 +1,7 @@
 import type { Dictionary } from 'lodash';
 import _ from 'lodash';
-import type { Server} from 'http';
-import { ServerResponse } from 'http';
+import type { Server} from 'node:http';
+import { ServerResponse } from 'node:http';
 import async from 'async';
 import type { IRedis } from 'nstarter-redis';
 import SocketIO from 'socket.io';
@@ -12,9 +12,9 @@ import session from 'express-session';
 import type { Request, Response, NextFunction } from 'express';
 import { Logger } from 'nstarter-core';
 
-import { config } from '../../../config';
+import { config } from '../../../config.js';
 
-import { channels } from './channels';
+import { channels } from './channels/index.js';
 
 export class WebSocket {
     public static createServer(redis: IRedis, server: Server): SocketIO.Server {

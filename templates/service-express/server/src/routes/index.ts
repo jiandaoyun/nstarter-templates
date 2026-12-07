@@ -1,10 +1,10 @@
 import { Router } from 'express';
-import { ErrorHandler } from './middlewares/error.handler';
+import { ErrorHandler } from './middlewares/error.handler.js';
 import {
     demoController,
-} from '../controllers';
+} from '../controllers/index.js';
 
-export { securityMiddlewares } from './middlewares/security.handler';
+export { securityMiddlewares } from './middlewares/security.handler.js';
 
 export const requestRouter = Router();
 

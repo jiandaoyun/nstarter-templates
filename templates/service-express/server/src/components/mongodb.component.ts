@@ -1,7 +1,7 @@
 import { BaseComponent, component } from 'nstarter-core';
 import { MongodbConnector } from 'nstarter-mongodb';
 
-import { config } from '../config';
+import { config } from '../config.js';
 
 @component()
 export class MongodbComponent extends BaseComponent {

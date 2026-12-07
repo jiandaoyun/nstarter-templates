@@ -2,11 +2,14 @@
   "name": "ns-app-server",
   "description": "",
   "private": true,
+  "imports": {
+    "#server/package.json": "./package.json"
+  },
   "scripts": {
     "build": "rimraf dist && tsc -p tsconfig.build.json",
     "build:watch": "tsc -p tsconfig.build.json --watch",
     "start": "node ./dist/app.js",
-    "test": "c8 --config ../.c8rc.json node --stack-trace-limit=100 --require ts-node/register --test --test-timeout=5000 --test-force-exit \"test/**/*.test.ts\"",
+    "test": "rimraf dist/.build && tsc -p tsconfig.json --outDir dist/.build && c8 --config ../.c8rc.json node --stack-trace-limit=100 --test --test-timeout=5000 --test-force-exit \"dist/.build/test/**/*.test.js\"",
     "eslint": "eslint ./src",
     "eslint:html": "npm run eslint -- --output-file ./lint/eslint.html --format html",
     "circular": "nstarter-circular ./src",

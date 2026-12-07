@@ -5,7 +5,7 @@ import type { ServerWritableStream } from '@grpc/grpc-js';
 import { service } from 'nstarter-core';
 import { grpcService, grpcStreamingMethod, grpcUnaryMethod } from 'nstarter-grpc';
 
-import type { TaskConf, TaskReply, TaskResult } from '../types';
+import type { TaskConf, TaskReply, TaskResult } from '../types/index.js';
 
 @grpcService('worker', 'TaskService')
 @service()

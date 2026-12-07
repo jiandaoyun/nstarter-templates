@@ -1,4 +1,4 @@
-import type { PongService } from './pong.service';
+import type { PongService } from './pong.service.js';
 import { injectService, service } from 'nstarter-core';
 import { foo } from 'ns-module';
 import { sleep } from 'nstarter-utils';

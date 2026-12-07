@@ -1,4 +1,4 @@
-export { defaultTransports } from './default.transports';
-export { requestTransports } from './request.transports';
+export { defaultTransports } from './default.transports.js';
+export { requestTransports } from './request.transports.js';
 
-export { reqMetaFormatter } from './request.formatter';
+export { reqMetaFormatter } from './request.formatter.js';

@@ -135,7 +135,7 @@ modules:
       - server/typings/i18next-conv/**
       - server/typings/i18next-scanner/**
       - resources/i18n/**
-      - server/tools/i18n_scan.js
+      - server/tools/i18n_scan.ts
     packages:
       - i18next
       - i18next-conv

@@ -1,14 +1,15 @@
 import _ from 'lodash';
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 import type { Request, RequestHandler } from 'express';
 
-import { config } from '../../config';
-import { Consts } from '../../constants';
+import { config } from '../../config.js';
+import { Consts } from '../../constants/index.js';
+import { serverDir } from '../../pkg.js';
 import type { i18n, ResourceLanguage, TFunction, TOptions } from 'i18next';
 import i18next from 'i18next';
 
-const _translationPath = path.join(__dirname, '../../../resources/i18n/');
+const _translationPath = path.join(serverDir, 'resources/i18n');
 
 interface I18nOptions {
     namespace: string;

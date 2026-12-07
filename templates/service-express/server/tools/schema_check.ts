@@ -1,7 +1,7 @@
-import fs from 'fs';
+import fs from 'node:fs';
 import path from 'node:path';
 import { glob } from 'glob';
-import { createHash } from 'crypto';
+import { createHash } from 'node:crypto';
 import * as TJS from 'typescript-json-schema';
 
 const config = {

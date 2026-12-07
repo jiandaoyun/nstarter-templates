@@ -10,8 +10,8 @@ import { ContextProvider } from 'nstarter-core';
 import { ObjectId } from 'nstarter-mongodb';
 //#endmodule mongodb
 
-import { config } from '../../../config';
-import { pkg } from '../../../pkg';
+import { config } from '../../../config.js';
+import { pkg } from '../../../pkg.js';
 
 // OpenTelemetry 日志跟踪配置
 const otelConf = config.system.log.open_telemetry;

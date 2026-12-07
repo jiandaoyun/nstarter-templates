@@ -8,7 +8,7 @@ import {
     grpcUnaryCall,
     grpcStreamingCall
 } from 'nstarter-grpc';
-import type { TaskConf, TaskReply, TaskResult } from '../types';
+import type { TaskConf, TaskReply, TaskResult } from '../types/index.js';
 
 @grpcClient('worker', 'TaskService')
 @service()

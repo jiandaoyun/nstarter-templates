@@ -1,1 +1,1 @@
-export { IUserModel } from './user';
+export { IUserModel } from './user.js';

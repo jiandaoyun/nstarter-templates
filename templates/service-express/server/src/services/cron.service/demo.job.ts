@@ -1,7 +1,7 @@
 import { CronJob } from 'cron';
 import { Logger } from 'nstarter-core';
-import { BaseCronJob } from './base.job';
-import { config } from '../../config';
+import { BaseCronJob } from './base.job.js';
+import { config } from '../../config.js';
 
 class DemoCronJob extends BaseCronJob {
     public readonly name = 'demo';

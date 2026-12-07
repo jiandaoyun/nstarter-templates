@@ -1,7 +1,7 @@
 import { BaseComponent, component, Logger } from 'nstarter-core';
 import { AmqpConnector, stopQueueConsumers } from 'nstarter-rabbitmq';
 
-import { config } from '../config';
+import { config } from '../config.js';
 
 @component()
 export class RabbitMqComponent extends BaseComponent {

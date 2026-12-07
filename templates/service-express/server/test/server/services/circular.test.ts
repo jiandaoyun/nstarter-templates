@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { getSvc, registerSvc } from 'nstarter-core';
-import { PingService } from '../../../src/services/ping.service';
-import { PongService } from '../../../src/services/pong.service';
+import { PingService } from '../../../src/services/ping.service.js';
+import { PongService } from '../../../src/services/pong.service.js';
 
 test('services: resolve both sides of a circular dependency', async (t) => {
     registerSvc(PingService);

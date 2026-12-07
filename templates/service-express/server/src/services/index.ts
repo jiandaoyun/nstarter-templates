@@ -1,17 +1,17 @@
 import { getSvc, registerSvc } from 'nstarter-core';
 //#module grpc_server
-import { TaskHandlerService } from './grpc.service/handler/task.handler';
+import { TaskHandlerService } from './grpc.service/handler/task.handler.js';
 //#endmodule grpc_server
 //#module grpc_client
-import { TaskClientService } from './grpc.service/client/task.client';
+import { TaskClientService } from './grpc.service/client/task.client.js';
 //#endmodule grpc_client
-import { PingService } from './ping.service';
-import { PongService } from './pong.service';
+import { PingService } from './ping.service.js';
+import { PongService } from './pong.service.js';
 //#module rabbitmq
-import { QueueService } from './queue.service';
+import { QueueService } from './queue.service/index.js';
 //#endmodule rabbitmq
 //#module mongodb
-import { UserService } from './user.service';
+import { UserService } from './user.service.js';
 //#endmodule mongodb
 
 //#module rabbitmq

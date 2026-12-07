@@ -1,6 +1,6 @@
-import { demoCronJob } from './demo.job';
+import { demoCronJob } from './demo.job.js';
 import _ from 'lodash';
-import type { BaseCronJob } from './base.job';
+import type { BaseCronJob } from './base.job.js';
 
 export const cronJobs = [
     demoCronJob

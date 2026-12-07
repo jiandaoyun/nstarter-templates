@@ -4,7 +4,7 @@ import Transport from 'winston-transport';
 import type { SeverityLevel, NodeOptions} from '@sentry/node';
 import { init, withScope, captureException, captureMessage } from '@sentry/node';
 import { LEVEL } from 'triple-beam';
-import { config } from '../../../../config';
+import { config } from '../../../../config.js';
 
 interface SentryTransportOptions extends TransportStreamOptions, NodeOptions {}
 

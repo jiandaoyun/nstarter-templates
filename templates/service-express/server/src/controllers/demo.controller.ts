@@ -1,6 +1,6 @@
 import { ContextProvider, controller } from 'nstarter-core';
 import type { Request, Response } from 'express';
-import { Errors } from '../errors';
+import { Errors } from '../errors/index.js';
 import {
     //#module rabbitmq
     queueService,
@@ -9,7 +9,7 @@ import {
     userService,
     //#endmodule mongodb
     pingService,
-} from '../services';
+} from '../services/index.js';
 
 @controller()
 export class DemoController {

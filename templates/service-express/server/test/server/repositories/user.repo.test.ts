@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { after, before, describe, it } from 'node:test';
-import { mongodbComponent } from '../../../src/components';
-import type { IUserModel } from '../../../src/models';
-import { userModel } from '../../../src/models/user.model';
-import { userRepo } from '../../../src/repositories';
+import { mongodbComponent } from '../../../src/components/index.js';
+import type { IUserModel } from '../../../src/models/index.js';
+import { userModel } from '../../../src/models/user.model.js';
+import { userRepo } from '../../../src/repositories/index.js';
 
 describe('UserRepo', () => {
     const testUser: IUserModel = {

@@ -2,6 +2,7 @@
 
 ## 未发布
 
+* TypeScript 相对导入和再导出显式指向编译后的 `.js` 文件，目录入口使用 `index.js`。测试通过现有 tsconfig 预编译，再由 Node.js 执行。
 * 测试迁移到 `node:test` 和 `node:assert/strict`，覆盖率由 c8 生成。MongoDB 测试独立管理连接和测试数据。
 * 采用 Node.js 24、TypeScript 7、ESLint 10 和 nstarter-core 1.4 候选版本。更新 MongoDB、Redis、消息队列和可观测性插件，实体 Schema 随构建工具单独生成。
 

@@ -1,6 +1,6 @@
 import { AbstractCacheManager } from 'nstarter-cache';
-import { redis } from '../components';
-import type { IUserModel } from '../models';
+import { redis } from '../components/index.js';
+import type { IUserModel } from '../models/index.js';
 
 /**
  * 用户缓存管理器示例

@@ -1,7 +1,7 @@
 import { ContextProvider, Logger } from 'nstarter-core';
 import type { IQueueMessage} from 'nstarter-rabbitmq';
 import { queueConsumerFactory } from 'nstarter-rabbitmq';
-import { demoQueue } from '../queue';
+import { demoQueue } from '../queue/index.js';
 
 /**
  * 队列任务示例

@@ -10,8 +10,8 @@ import { ATTR_HOST_NAME } from '@opentelemetry/semantic-conventions/incubating';
 import { ContextProvider } from 'nstarter-core';
 import { TraceSDK, NStarterInstrumentation } from 'nstarter-otel-trace';
 
-import { config } from './config';
-import { pkg } from './pkg';
+import { config } from './config.js';
+import { pkg } from './pkg.js';
 
 const otelConf = config.system.trace.open_telemetry;
 

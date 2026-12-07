@@ -1,1 +1,1 @@
-export { demoQueue } from './demo.queue';
+export { demoQueue } from './demo.queue.js';

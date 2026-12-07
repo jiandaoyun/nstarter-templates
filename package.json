@@ -1,6 +1,6 @@
 {
   "name": "nstarter-templates",
-  "version": "4.0.3",
+  "version": "5.0.0",
   "description": "nstarter 模板工程",
   "repository": {
     "type": "git",
@@ -10,10 +10,5 @@
     "templates/*",
     "templates/service-express/server",
     "templates/*/modules/*"
-  ],
-  "devDependencies": {
-    "@typescript/native": "npm:typescript@^7.0.2",
-    "eslint": "^10.16.0",
-    "typescript": "npm:@typescript/typescript6@6.0.2"
-  }
+  ]
 }

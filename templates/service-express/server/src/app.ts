@@ -1,8 +1,8 @@
 import { Logger } from 'nstarter-core';
 import { sleep } from 'nstarter-utils';
-import './schema';
+import './schema.js';
 //#module otel_trace
-import { trace, startTrace } from './trace';
+import { trace, startTrace } from './trace.js';
 //#endmodule otel_trace
 import {
     //#module mongodb
@@ -29,15 +29,15 @@ import {
     //#module i18n
     i18n
     //#endmodule i18n
-} from './components';
+} from './components/index.js';
 //#module rabbitmq
 import { startQueueConsumers } from 'nstarter-rabbitmq';
-import { startQueueProducer, loadQueueConsumers } from './services/queue.service';
+import { startQueueProducer, loadQueueConsumers } from './services/queue.service/index.js';
 //#endmodule rabbitmq
 //#module cron
-import { startCronJobs } from './services/cron.service';
+import { startCronJobs } from './services/cron.service/index.js';
 //#endmodule cron
-import { Consts } from './constants';
+import { Consts } from './constants/index.js';
 
 process.on('uncaughtException', (err) => {
     Logger.error(err);

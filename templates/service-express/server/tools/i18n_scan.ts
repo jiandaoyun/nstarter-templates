@@ -1,7 +1,7 @@
 import _ from 'lodash';
 import async from 'async';
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 
 import { Parser } from 'i18next-scanner';
 

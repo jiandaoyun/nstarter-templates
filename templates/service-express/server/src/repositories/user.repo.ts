@@ -2,8 +2,8 @@
 import { profiler } from 'nstarter-metrics';
 //#endmodule monitor
 import { MongodbRepo, repoProvider } from 'nstarter-mongodb';
-import { userModel } from '../models';
-import type { IUserModel } from '../models';
+import { userModel } from '../models/index.js';
+import type { IUserModel } from '../models/index.js';
 
 class UserRepo extends MongodbRepo {
     public async createOne(user: IUserModel) {
